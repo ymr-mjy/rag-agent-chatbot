@@ -1,0 +1,35 @@
+collection_name: agent
+persist_directory: chroma_db
+
+# ===== 检索参数 =====
+# 最终返回给模型的片段数量。
+k: 3
+# MMR 检索的候选池大小，必须不小于 k。
+fetch_k: 8
+# 可选值：similarity、mmr、similarity_score_threshold。
+search_type: similarity
+# MMR 中相关性与多样性的平衡参数。
+lambda_mult: 0.75
+# 相似度阈值，仅在 similarity_score_threshold 模式下生效。
+score_threshold: 0.3
+
+# ===== 重排（rerank）=====
+# 启用前需要安装 requirements-rerank.txt。
+enable_rerank: false
+reranker_model: BAAI/bge-reranker-base
+
+# ===== 入库参数 =====
+# 文件指纹记录路径。
+md5_hex: md5.text
+# 允许进入知识库的文档后缀。
+allow_knowledge_file_type: ['pdf', 'txt', 'md']
+# 原始知识文档目录。
+data_path: data/external
+
+# 每个文本块的最大字符数。
+chunk_size: 150
+# 相邻文本块之间保留的字符数。
+chunk_overlap: 30
+
+# 分段优先级从强到弱。
+separators: ["\n\n", "\n", "。", "！", "？", "；", "，", " ", ""]

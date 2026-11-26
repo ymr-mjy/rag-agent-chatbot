@@ -1,0 +1,7 @@
+chat_model_name: qwen-plus
+embedding_model_name: text-embedding-v2
+
+# 多轮追问时，先把带指代的问题改写为独立检索问题。
+enable_query_rewrite: true
+# 查询改写使用的最近消息数量。
+query_rewrite_history_messages: 6
